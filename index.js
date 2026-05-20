@@ -1,21 +1,24 @@
-const { runtime, platform, arch } =
+const { runtime, platform, arch, version } =
   typeof Bare !== 'undefined'
     ? {
         runtime: 'bare',
         platform: global.Bare.platform,
-        arch: global.Bare.arch
+        arch: global.Bare.arch,
+        version: global.Bare.version
       }
     : typeof process !== 'undefined'
       ? {
           runtime: 'node',
           platform: global.process.platform,
-          arch: global.process.arch
+          arch: global.process.arch,
+          version: global.process.version
         }
       : typeof Window !== 'undefined'
-        ? { runtime: 'browser', platform: 'unknown', arch: 'unknown' }
-        : { runtime: 'unknown', platform: 'unknown', arch: 'unknown' }
+        ? { runtime: 'browser', platform: 'unknown', arch: 'unknown', version: 'unknown' }
+        : { runtime: 'unknown', platform: 'unknown', arch: 'unknown', version: 'unknown' }
 
 exports.runtime = runtime
+exports.version = version
 exports.platform = platform
 exports.arch = arch
 exports.isBare = runtime === 'bare'
