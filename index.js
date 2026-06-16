@@ -21,6 +21,7 @@ exports.runtime = runtime
 exports.version = version
 exports.platform = platform
 exports.arch = arch
+exports.host = platform + '-' + arch
 exports.isBare = runtime === 'bare'
 exports.isBareKit = exports.isBare && typeof BareKit !== 'undefined'
 exports.isPear = typeof Pear !== 'undefined'
