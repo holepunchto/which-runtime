@@ -15,6 +15,7 @@ import {
   arch, // which arch, arm64, ia32, x64 etc
   isBrowser,
   isBare,
+  isBareKit, // a Bare Kit worklet on iOS, Android or watchOS, or any with the BareKit global
   isNode,
   isLinux,
   isWindows,

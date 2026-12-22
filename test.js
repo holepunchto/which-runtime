@@ -42,3 +42,32 @@ test('platform detection', function (t) {
   const trueCount = platformFlags.filter(Boolean).length
   t.ok(trueCount <= 1, 'at most one platform flag should be true')
 })
+
+test('bare kit detection', { skip: typeof Bare !== 'undefined' }, function (t) {
+  const IPC = {}
+  t.is(load({ platform: 'ios', IPC }).isBareKit, true, 'ios')
+  t.is(load({ platform: 'android', IPC }).isBareKit, true, 'android')
+  t.is(load({ platform: 'watchos', IPC }).isBareKit, true, 'watchos')
+  t.is(load({ platform: 'android', IPC: null }).isBareKit, false, 'the bare cli on android')
+  t.is(load({ platform: 'darwin', IPC }).isBareKit, false, 'a desktop worker')
+  t.is(load({ platform: 'linux', IPC }).isBareKit, false, 'a desktop worker on linux')
+  t.is(
+    load({ platform: 'ios', IPC, Thread: { isMainThread: false } }).isBareKit,
+    false,
+    'a worker thread'
+  )
+  t.is(load({ platform: 'darwin', IPC: null }, {}).isBareKit, true, 'the BareKit global')
+})
+
+function load(bare, barekit) {
+  global.Bare = { arch: 'arm64', version: 'v1.40.2', Thread: { isMainThread: true }, ...bare }
+  if (barekit) global.BareKit = barekit
+  delete require.cache[require.resolve('.')]
+  try {
+    return require('.')
+  } finally {
+    delete global.Bare
+    delete global.BareKit
+    delete require.cache[require.resolve('.')]
+  }
+}
